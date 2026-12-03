@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/health.js" },
+    { "source": "/api/news", "destination": "/api/news.js" },
+    { "source": "/api/markets", "destination": "/api/markets.js" },
+    { "source": "/api/refresh", "destination": "/api/refresh.js" },
+    { "source": "/api/posts", "destination": "/api/posts.js" },
+    { "source": "/api/posts/(.*)", "destination": "/api/posts.js?id=$1" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    }
+  ]
+}

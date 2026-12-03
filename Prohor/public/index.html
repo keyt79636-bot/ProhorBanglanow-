@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>প্রহর – সাংবাদিকতা · সময় · সত্য | কলকাতা, সংবাদ ও বাজার</title>
+  <meta name="description" content="প্রহর – কলকাতা ও বাংলার প্রতি ঘণ্টার তাজা খবর, Equifax, স্টক লিকুইডেশন, সোনা-রুপো, মুদ্রা ও ক্রিপ্টো এক্সচেঞ্জ স্তরের লাইভ পোর্টাল।">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Noto+Serif+Bengali:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Masthead -->
+  <header class="top">
+    <div class="wrap top-in">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="প্রহর মূল পাতা">
+        <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="প্রহর লোগো">
+          <line x1="31" y1="70" x2="9" y2="92" stroke="#8a6a12" stroke-width="11" stroke-linecap="round"/>
+          <line x1="31" y1="70" x2="9" y2="92" stroke="#d9b441" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="56" cy="44" r="36" fill="#fffef8" stroke="#8a6a12" stroke-width="7"/>
+          <circle cx="56" cy="44" r="36" fill="none" stroke="#d9b441" stroke-width="4"/>
+          <g fill="none" stroke="#9aa3b5" stroke-width="1.4">
+            <circle cx="56" cy="44" r="21"/>
+            <ellipse cx="56" cy="44" rx="9" ry="21"/>
+            <path d="M35 44h42M38 33h36M38 55h36"/>
+          </g>
+          <g stroke="#d9b441" stroke-width="2" stroke-linecap="round">
+            <path d="M56 12v5M56 71v5M24 44h5M83 44h5"/>
+          </g>
+          <g transform="rotate(35 56 44)">
+            <path d="M56 24l5 20h-10z" fill="#1d3f8f"/>
+            <path d="M56 64l5-20h-10z" fill="#dfe4ee" stroke="#1d3f8f"/>
+          </g>
+          <circle cx="56" cy="44" r="2.5" fill="#0e1c36"/>
+        </svg>
+        <div class="bt">
+          <div class="bt-row">
+            <h1>প্রহর</h1>
+            <span class="live-pill ui" id="liveBadge" title="ঘণ্টাওয়ারি লাইভ সংস্করণ">
+              <i class="pulse-dot" aria-hidden="true"></i>
+              <span>কলকাতা ও বাজার লাইভ</span>
+            </span>
+          </div>
+          <div class="bt-tagline">
+            <span class="bt-word">সাংবাদিকতা</span>
+            <span class="bt-motto">সত্যের পথে সময়ের সাথে</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="acts ui">
+        <div class="wx-chip" id="wxHeader" title="কলকাতার বর্তমান আবহাওয়া">
+          <span class="wx-temp" id="wxTemp">--°সে</span>
+          <span class="wx-desc" id="wxDesc">কলকাতা</span>
+        </div>
+        <button class="btn icon-btn" id="bRefresh" title="এখনই খবর ও বাজার দর হালনাগাদ করুন">
+          <span class="spin-ic" aria-hidden="true">↻</span>
+          <span>হালনাগাদ</span>
+        </button>
+        <button class="btn icon-btn" id="bSaved" title="সংরক্ষিত লেখা দেখুন">
+          <span aria-hidden="true">🔖</span>
+          <span id="savedCount">সংরক্ষিত (০)</span>
+        </button>
+        <button class="btn" id="bPost">+ লেখা যোগ করুন</button>
+        <button class="btn fill" id="bTheme">রং ও সাজ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Breaking Ticker -->
+  <div class="ticker ui" aria-label="তাজা খবরের শিরোনাম">
+    <div class="wrap ticker-in">
+      <button class="ticker-badge" id="tickerKolBtn" title="শুধু কলকাতার তাজা খবর দেখুন">
+        <i class="pulse-dot" aria-hidden="true"></i> তাজা কলকাতা
+      </button>
+      <div class="ticker-viewport" id="tickerViewport">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Market Quick Ribbon -->
+  <div class="mkt-ribbon ui" aria-label="তাৎক্ষণিক বাজার সূচক">
+    <div class="wrap mkt-ribbon-in" id="mktRibbon"></div>
+  </div>
+
+  <!-- Prohor & Hourly Edition Bar -->
+  <section class="clock ui" aria-label="সময় ও ঘণ্টাওয়ারি সংস্করণ">
+    <div class="wrap clock-in">
+      <div class="dl">
+        <div class="dl-top">
+          <b id="dl"></b>
+          <span class="live-clk" id="liveClk"></span>
+        </div>
+        <span id="ed"></span>
+        <div class="hour-progress" title="পরবর্তী ঘণ্টাওয়ারি আপডেটের অগ্রগতি">
+          <div class="hour-bar"><i id="hourBarFill"></i></div>
+          <small id="nextUpdateTxt"></small>
+        </div>
+      </div>
+
+      <div class="clock-controls">
+        <div class="pro" id="pro" role="group" aria-label="প্রহর বেছে নিন"></div>
+        <div class="hour-step" role="group" aria-label="ঘণ্টা অনুযায়ী বদলান">
+          <button type="button" id="hPrev" title="১ ঘণ্টা পিছনে যান">−১ ঘণ্টা</button>
+          <button type="button" id="hNow" title="বর্তমান সময়ে ফিরুন">এখন</button>
+          <button type="button" id="hNext" title="১ ঘণ্টা এগিয়ে যান">+১ ঘণ্টা</button>
+        </div>
+        <input type="datetime-local" id="dt" aria-label="তারিখ ও সময়">
+      </div>
+    </div>
+  </section>
+
+  <!-- Front Page Live Markets, Equifax, Stock Liquidation, Currency, Bullion & Crypto Levels -->
+  <section class="mkt-board ui" id="mktBoard" aria-label="বাজার, ইকুইফ্যাক্স, বুলিয়ন, মুদ্রা ও ক্রিপ্টো স্তর">
+    <div class="wrap">
+      <div class="mkt-head">
+        <div>
+          <h2 class="mkt-title">আর্থিক ও বাজার ডেস্ক · Equifax, স্টক লিকুইডেশন, সোনা-রুপো, মুদ্রা ও ক্রিপ্টো স্তর</h2>
+          <p class="meta" id="mktUpdatedTxt">সর্বশেষ লাইভ ডেটা লোড হচ্ছে...</p>
+        </div>
+        <div class="seg" id="mktTabs" role="tablist" aria-label="বাজার বিভাগ">
+          <button type="button" data-mtab="all" aria-pressed="true">সব একনজরে</button>
+          <button type="button" data-mtab="stocks" aria-pressed="false">Equifax ও স্টক লিকুইডেশন</button>
+          <button type="button" data-mtab="bullion" aria-pressed="false">সোনা, রুপো ও মুদ্রা</button>
+          <button type="button" data-mtab="crypto" aria-pressed="false">ক্রিপ্টো এক্সচেঞ্জ স্তর</button>
+        </div>
+      </div>
+      <div class="mkt-grid" id="mktGrid"></div>
+    </div>
+  </section>
+
+  <!-- Category & Type Navigation -->
+  <nav class="nav ui" aria-label="বিভাগ ও ধরন">
+    <div class="wrap nav-in">
+      <div class="cats" id="cats"></div>
+      <div class="nav-right">
+        <div class="seg" id="kinds"></div>
+        <div class="q-wrap">
+          <input class="q" id="q" type="search" placeholder="খবর বা বিষয় খুঁজুন…" aria-label="খুঁজুন">
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="wrap main-grid" id="app">
+    <section class="primary-col">
+      <div id="activeFilterBar" class="filter-bar ui" hidden></div>
+      <div id="lead"></div>
+      <div id="spotlight"></div>
+      <div id="feed"></div>
+      <div id="loadMoreWrap" class="load-more-wrap ui" hidden>
+        <button class="btn outline-ink" id="bLoadMore">আরও খবর দেখুন</button>
+      </div>
+    </section>
+
+    <aside class="side-col">
+      <!-- Kolkata Live Pulse Widget -->
+      <div class="box pulse-box ui">
+        <div class="box-head">
+          <h4 class="sec">কলকাতা এখন</h4>
+          <span class="mini-live"><i class="pulse-dot"></i> সক্রিয়</span>
+        </div>
+        <div class="kol-metrics" id="kolMetrics"></div>
+        <div class="kol-tags-label">জনপ্রিয় কলকাতা বিষয়</div>
+        <div class="kol-tags" id="kolTags"></div>
+      </div>
+
+      <!-- Hourly Latest Timeline -->
+      <div class="box">
+        <div class="box-head ui">
+          <h4 class="sec">ঘণ্টাওয়ারি সর্বশেষ</h4>
+          <span class="meta" id="lateCount"></span>
+        </div>
+        <ul class="late" id="late"></ul>
+      </div>
+
+      <!-- Edition Stats -->
+      <div class="box ui">
+        <h4 class="sec">এই সংস্করণে</h4>
+        <div class="stat-grid" id="stat"></div>
+        <div class="sync-note meta" id="syncNote"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap footer-in">
+      <div>
+        <strong>প্রহর</strong> – সাংবাদিকতা · সময় · সত্য · Node.js এবং Firebase-সক্ষম কলকাতা ও বাংলা সংবাদ-বাজার পোর্টাল।
+      </div>
+      <div class="footer-sub ui" id="footerSync">ঘণ্টাওয়ারি স্বয়ংক্রিয় হালনাগাদ সক্রিয়</div>
+    </div>
+  </footer>
+
+  <!-- Story Reader Modal -->
+  <dialog id="rd" aria-labelledby="rdTitle">
+    <div class="read-prog"><i id="readProgBar"></i></div>
+    <div class="dg" id="rdScroll">
+      <div class="dg-top ui">
+        <span class="meta" id="rdTopMeta"></span>
+        <div class="dg-acts">
+          <button type="button" class="chip-btn" id="rdSaveBtn">🔖 সংরক্ষণ</button>
+          <button type="button" class="chip-btn" id="rdCopyBtn">🔗 লিংক কপি</button>
+          <button type="button" class="x" id="rx" aria-label="বন্ধ করুন">×</button>
+        </div>
+      </div>
+      <div id="rb"></div>
+      <div id="rdRelated" class="related-wrap"></div>
+    </div>
+  </dialog>
+
+  <!-- Add Own Post Modal -->
+  <dialog id="wd" aria-labelledby="wdTitle">
+    <div class="dg">
+      <div class="dg-top ui">
+        <h2 id="wdTitle" style="margin:0;font-size:24px">নতুন লেখা যোগ করুন</h2>
+        <button type="button" class="x" id="wx" aria-label="বন্ধ করুন">×</button>
+      </div>
+      <form id="wf" class="ui">
+        <label for="wt">শিরোনাম *</label>
+        <input id="wt" required maxlength="140" placeholder="যেমন: পার্ক স্ট্রিটে শীতের সন্ধ্যায় বই ও সঙ্গীত মেলা">
+        <div class="form-row">
+          <div>
+            <label for="wc">বিভাগ</label>
+            <select id="wc"></select>
+          </div>
+          <div>
+            <label for="wk">ধরন</label>
+            <select id="wk">
+              <option value="news">খবর</option>
+              <option value="blog">ব্লগ</option>
+              <option value="article">প্রবন্ধ</option>
+              <option value="analysis">বিশ্লেষণ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="wa">লেখকের নাম</label>
+            <input id="wa" maxlength="40" placeholder="আপনার নাম বা ডেস্ক">
+          </div>
+          <div>
+            <label for="wtag">বিষয় ট্যাগ</label>
+            <input id="wtag" maxlength="28" placeholder="যেমন: কলকাতা স্পেশাল">
+          </div>
+        </div>
+        <label for="wdek">সংক্ষিপ্ত সারমর্ম</label>
+        <input id="wdek" maxlength="180" placeholder="এক বা দুই লাইনে মূল কথা...">
+        <label for="wb">বিস্তারিত লেখা *</label>
+        <textarea id="wb" rows="6" required placeholder="সম্পূর্ণ খবর, ব্লগ বা প্রবন্ধ এখানে লিখুন..."></textarea>
+        <div class="form-foot">
+          <span class="meta">সার্ভারে ও ব্রাউজারে স্থায়ীভাবে সংরক্ষিত হবে।</span>
+          <button type="submit" class="btn fill">প্রকাশ করুন</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Customization Drawer -->
+  <aside id="panel" class="ui" aria-label="রং ও সাজ">
+    <div class="panel-head">
+      <h2>রং ও সাজ</h2>
+      <button type="button" class="x" id="px" aria-label="বন্ধ করুন">×</button>
+    </div>
+
+    <h4>রঙের সেট (থিম)</h4>
+    <div class="sw" id="sw"></div>
+
+    <h4>নিজের মুখ্য রং</h4>
+    <div class="color-row">
+      <input type="color" id="ac" aria-label="মুখ্য রং">
+      <button type="button" class="chip-btn" id="acReset">স্বাভাবিক</button>
+    </div>
+
+    <h4>ভিন্টেজ ম্যাট ও অ্যানিমেশন</h4>
+    <label class="toggle-row">
+      <span>ভিন্টেজ কাগজের টেক্সচার</span>
+      <input type="checkbox" id="tgGrain" checked>
+    </label>
+    <label class="toggle-row">
+      <span>প্রতি ঘণ্টায় স্বয়ংক্রিয় আপডেট</span>
+      <input type="checkbox" id="tgHourly" checked>
+    </label>
+
+    <h4>লেখার আকার (<span id="fsVal">১০০%</span>)</h4>
+    <input type="range" id="fs" min="0.9" max="1.3" step="0.05" style="width:100%">
+
+    <h4>খবরের সাজ</h4>
+    <div class="seg" id="vw"></div>
+
+    <p class="meta" style="margin-top:22px">
+      <button type="button" class="btn outline-ink" id="rs" style="width:100%">শুরুর সাজে ফিরুন</button>
+    </p>
+  </aside>
+
+  <div id="toast" class="toast ui" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/headliners.js"></script>
+  <script src="data/news-feed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

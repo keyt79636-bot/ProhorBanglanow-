@@ -1,0 +1,31 @@
+{
+  "name": "prohor-news-portal",
+  "version": "2.0.0",
+  "description": "প্রহর (Prohor) – Hourly-updating Kolkata & Bengali News Portal with Live Equifax, Stock Liquidation, Currency, Gold/Silver & Crypto Exchange Levels",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build-snapshot.js",
+    "sync": "node scripts/build-snapshot.js",
+    "functions:install": "npm --prefix firebase-functions install",
+    "deploy:firebase": "npm --prefix firebase-functions install && firebase deploy",
+    "deploy:cloudflare": "npm run build && npx wrangler pages deploy public --project-name=prohor-news",
+    "deploy:netlify": "npm run build && npx netlify-cli deploy --prod",
+    "deploy:vercel": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "kolkata",
+    "bengali-news",
+    "prohor",
+    "equifax",
+    "markets",
+    "crypto",
+    "cloudflare",
+    "firebase",
+    "vercel"
+  ],
+  "license": "MIT"
+}

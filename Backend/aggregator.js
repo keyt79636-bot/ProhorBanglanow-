@@ -1,24 +1,45 @@
 "use strict";
 
-const RSS_FEEDS = [
-  { cat: "kol", limit: 14, url: "https://news.google.com/rss/search?q=%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE+OR+Kolkata&hl=bn&gl=IN&ceid=IN:bn" },
-  { cat: "rajya", limit: 10, url: "https://news.google.com/rss/search?q=%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%97+OR+West+Bengal&hl=bn&gl=IN&ceid=IN:bn" },
-  { cat: "desh", limit: 9, url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=bn&gl=IN&ceid=IN:bn" },
-  { cat: "bishwa", limit: 8, url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=bn&gl=IN&ceid=IN:bn" },
-  { cat: "khela", limit: 8, url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=bn&gl=IN&ceid=IN:bn" },
-  { cat: "binodon", limit: 8, url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=bn&gl=IN&ceid=IN:bn" },
-  { cat: "byabsha", limit: 8, url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=bn&gl=IN&ceid=IN:bn" },
-  { cat: "projukti", limit: 8, url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=bn&gl=IN&ceid=IN:bn" }
+const DEFAULT_PORTAL_FEEDS = [
+  { id: "gnews_kol", name: "Google News (কলকাতা ও বাংলা)", portal: "", cat: "kol", limit: 14, enabled: true, url: "https://news.google.com/rss/search?q=%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE+OR+Kolkata&hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "bing_kol_bn", name: "Bing Web Search (কলকাতা খবর)", portal: "Bing ওয়েব সার্চ", cat: "kol", limit: 8, enabled: true, url: "https://www.bing.com/news/search?q=%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE+%E0%A6%96%E0%A6%AC%E0%A6%B0&format=rss" },
+  { id: "bing_kol_en", name: "Bing Web Search (Kolkata Live)", portal: "Bing Kolkata Search", cat: "kol", limit: 6, enabled: true, url: "https://www.bing.com/news/search?q=Kolkata+latest+news+West+Bengal&format=rss" },
+  { id: "pratidin", name: "সংবাদ প্রতিদিন (Sangbad Pratidin)", portal: "সংবাদ প্রতিদিন", cat: "kol", limit: 10, enabled: true, url: "https://www.sangbadpratidin.in/feed/" },
+  { id: "news18_wb", name: "News18 বাংলা (পশ্চিমবঙ্গ)", portal: "News18 বাংলা", cat: "rajya", limit: 12, enabled: true, url: "https://bengali.news18.com/commonfeeds/v1/ben/rss/west-bengal.xml" },
+  { id: "tv9_bangla", name: "TV9 বাংলা", portal: "TV9 বাংলা", cat: "rajya", limit: 10, enabled: true, url: "https://tv9bangla.com/feed" },
+  { id: "zee_bangla", name: "Zee ২৪ ঘণ্টা বাংলা", portal: "Zee ২৪ ঘণ্টা", cat: "kol", limit: 8, enabled: true, url: "https://zeenews.india.com/bengali/rss.xml" },
+  { id: "bbc_bangla", name: "BBC বাংলা", portal: "BBC বাংলা", cat: "bishwa", limit: 8, enabled: true, url: "https://feeds.bbci.co.uk/bengali/rss.xml" },
+  { id: "gnews_portals_kol", name: "Web Search (Anandabazar · Ei Samay · ABP)", portal: "", cat: "kol", limit: 10, enabled: true, url: "https://news.google.com/rss/search?q=(site:anandabazar.com+OR+site:eisamay.com+OR+site:abplive.com)+%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE&hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "gnews_rajya", name: "Google News (পশ্চিমবঙ্গ)", portal: "", cat: "rajya", limit: 10, enabled: true, url: "https://news.google.com/rss/search?q=%E0%A6%AA%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%AE%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%97+OR+West+Bengal&hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "gnews_desh", name: "Google News (দেশ)", portal: "", cat: "desh", limit: 9, enabled: true, url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "gnews_bishwa", name: "Google News (বিশ্ব)", portal: "", cat: "bishwa", limit: 8, enabled: true, url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "gnews_khela", name: "Google News (খেলা)", portal: "", cat: "khela", limit: 8, enabled: true, url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "gnews_binodon", name: "Google News (বিনোদন)", portal: "", cat: "binodon", limit: 8, enabled: true, url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "gnews_byabsha", name: "Google News (ব্যবসা ও বাজার)", portal: "", cat: "byabsha", limit: 8, enabled: true, url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=bn&gl=IN&ceid=IN:bn" },
+  { id: "gnews_projukti", name: "Google News (প্রযুক্তি)", portal: "", cat: "projukti", limit: 8, enabled: true, url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=bn&gl=IN&ceid=IN:bn" }
+];
+
+const DEFAULT_SEARCH_QUERIES = [
+  { id: "sq_kol_metro", query: "কলকাতা মেট্রো OR হাওড়া OR শিয়ালদহ", cat: "kol", limit: 5, enabled: true },
+  { id: "sq_kol_market", query: "সোনা দাম কলকাতা OR শেয়ার বাজার বাংলা", cat: "byabsha", limit: 5, enabled: true }
 ];
 
 function decodeHtml(str = "") {
   return String(str)
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&")
+    .replace(/&#(\d+);/g, (_, n) => {
+      const code = Number(n);
+      return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => {
+      const code = parseInt(h, 16);
+      return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+    })
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&apos;/g, "'")
     .replace(/&nbsp;/g, " ");
 }
 
@@ -26,7 +47,7 @@ function stripTags(html = "") {
   return decodeHtml(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function splitTitleSource(rawTitle, xmlSource) {
+function splitTitleSource(rawTitle, xmlSource, portalFallback = "") {
   let t = stripTags(rawTitle);
   let src = stripTags(xmlSource);
   const idx = t.lastIndexOf(" - ");
@@ -37,7 +58,7 @@ function splitTitleSource(rawTitle, xmlSource) {
       if (!src) src = cand;
     }
   }
-  return { title: t, source: src || "প্রহর ডেস্ক" };
+  return { title: t, source: src || portalFallback || "প্রহর ডেস্ক" };
 }
 
 function extractRssDetails(rawDesc, title, source) {
@@ -181,31 +202,86 @@ function buildEditorials(now) {
   }));
 }
 
-async function fetchRssNews(nowMs) {
+function buildActiveFeedList(adminCfg) {
+  const customSources = Array.isArray(adminCfg?.sources) && adminCfg.sources.length
+    ? adminCfg.sources
+    : DEFAULT_PORTAL_FEEDS;
+  const searchQueries = Array.isArray(adminCfg?.searchQueries)
+    ? adminCfg.searchQueries
+    : DEFAULT_SEARCH_QUERIES;
+
+  const activeFeeds = customSources
+    .filter((f) => f && f.enabled !== false && f.url)
+    .map((f, i) => ({
+      id: f.id || `feed_${i}`,
+      name: f.name || f.portal || f.url,
+      portal: f.portal || "",
+      cat: f.cat || "kol",
+      limit: Math.min(20, Math.max(1, Number(f.limit) || 8)),
+      url: f.url
+    }));
+
+  searchQueries
+    .filter((sq) => sq && sq.enabled !== false && sq.query)
+    .forEach((sq, i) => {
+      const q = encodeURIComponent(sq.query.trim());
+      activeFeeds.push({
+        id: `${sq.id || "sq_" + i}_gnews`,
+        name: `Google Search: ${sq.query}`,
+        portal: "",
+        cat: sq.cat || "kol",
+        limit: Math.min(12, Math.max(1, Number(sq.limit) || 5)),
+        url: `https://news.google.com/rss/search?q=${q}&hl=bn&gl=IN&ceid=IN:bn`
+      });
+      activeFeeds.push({
+        id: `${sq.id || "sq_" + i}_bing`,
+        name: `Bing Search: ${sq.query}`,
+        portal: "Bing ওয়েব সার্চ",
+        cat: sq.cat || "kol",
+        limit: Math.min(8, Math.max(1, Number(sq.limit) || 4)),
+        url: `https://www.bing.com/news/search?q=${q}&format=rss`
+      });
+    });
+
+  return activeFeeds;
+}
+
+async function fetchRssNews(nowMs, adminCfg = null) {
   const seen = new Set();
   const items = [];
+  const sourceStats = [];
+  const feedList = buildActiveFeedList(adminCfg);
+
   const results = await Promise.allSettled(
-    RSS_FEEDS.map(async (f) => {
-      const xml = await fetchText(f.url, 9000);
+    feedList.map(async (f) => {
+      const xml = await fetchText(f.url, 11000);
       return { f, xml };
     })
   );
 
-  for (const r of results) {
-    if (r.status !== "fulfilled") continue;
-    const { f, xml } = r.value;
-    const itemBlocks = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
+  for (let idx = 0; idx < results.length; idx++) {
+    const f = feedList[idx];
+    const r = results[idx];
+    if (r.status !== "fulfilled") {
+      sourceStats.push({ id: f.id, name: f.name, cat: f.cat, fetched: 0, ok: false, error: r.reason?.message || "timeout" });
+      continue;
+    }
+    const { xml } = r.value;
+    const rssBlocks = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
+    const atomBlocks = rssBlocks.length ? [] : [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)];
+    const itemBlocks = rssBlocks.length ? rssBlocks : atomBlocks;
     let count = 0;
     for (const block of itemBlocks) {
       if (count >= f.limit) break;
       const bodyXml = block[1];
-      const rawTitle = (bodyXml.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "";
-      const rawLink = (bodyXml.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || "";
-      const rawPub = (bodyXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || "";
-      const rawDesc = (bodyXml.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] || "";
+      const rawTitle = (bodyXml.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
+      const rawLink = (bodyXml.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || (bodyXml.match(/<link[^>]+href=["']([^"']+)["']/i) || [])[1] || "";
+      const rawPub = (bodyXml.match(/<(?:pubDate|updated|published)[^>]*>([\s\S]*?)<\/(?:pubDate|updated|published)>/i) || [])[1] || "";
+      const rawDesc = (bodyXml.match(/<(?:description|summary)[^>]*>([\s\S]*?)<\/(?:description|summary)>/i) || [])[1]
+        || (bodyXml.match(/<content:encoded[^>]*>([\s\S]*?)<\/content:encoded>/i) || [])[1] || "";
       const rawSrc = (bodyXml.match(/<source[^>]*>([\s\S]*?)<\/source>/i) || [])[1] || "";
 
-      const { title, source } = splitTitleSource(rawTitle, rawSrc);
+      const { title, source } = splitTitleSource(rawTitle, rawSrc, f.portal);
       if (!title || title.length < 10) continue;
       const norm = title.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
       if (norm.length < 6 || seen.has(norm)) continue;
@@ -213,7 +289,7 @@ async function fetchRssNews(nowMs) {
 
       let ts = nowMs - count * 1800000;
       const parsedTs = Date.parse(stripTags(rawPub));
-      if (!Number.isNaN(parsedTs)) ts = parsedTs;
+      if (!Number.isNaN(parsedTs)) ts = Math.min(parsedTs, nowMs + 60000);
 
       const details = extractRssDetails(rawDesc, title, source);
       const extraLine = details.extra ? `\n\nঅন্যান্য সূত্র ও আঙ্গিক:\n• ${details.extra}` : "";
@@ -237,8 +313,9 @@ async function fetchRssNews(nowMs) {
       });
       count++;
     }
+    sourceStats.push({ id: f.id, name: f.name, cat: f.cat, fetched: count, ok: true });
   }
-  return { items, seen };
+  return { items, seen, sourceStats };
 }
 
 async function fetchYahooQuote(symbol) {
@@ -461,11 +538,11 @@ async function fetchWeather(now) {
   return fallback;
 }
 
-async function aggregateAll() {
+async function aggregateAll(adminCfg = null) {
   const now = new Date();
   const nowMs = now.getTime();
-  const [{ items: rssItems, seen }, weather, markets] = await Promise.all([
-    fetchRssNews(nowMs),
+  const [{ items: rssItems, seen, sourceStats }, weather, markets] = await Promise.all([
+    fetchRssNews(nowMs, adminCfg),
     fetchWeather(now),
     fetchMarkets(now)
   ]);
@@ -483,9 +560,16 @@ async function aggregateAll() {
     editionHour: now.getHours(),
     weather,
     markets,
+    sourceStats,
     totalCount: allItems.length,
     items: allItems
   };
 }
 
-module.exports = { aggregateAll, fetchMarkets, fetchWeather };
+module.exports = {
+  aggregateAll,
+  fetchMarkets,
+  fetchWeather,
+  DEFAULT_PORTAL_FEEDS,
+  DEFAULT_SEARCH_QUERIES
+};

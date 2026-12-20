@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>প্রহর অ্যাডমিন ড্যাশবোর্ড · কাস্টমাইজেশন ও নিউজ কন্ট্রোল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Noto+Serif+Bengali:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .adm-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 60px; }
+    .adm-head { background: var(--card); border-bottom: 2px solid var(--brass); padding: 14px 0; }
+    .adm-head-in { max-width: 1180px; margin: 0 auto; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .adm-brand { display: flex; align-items: center; gap: 12px; }
+    .adm-brand h1 { margin: 0; font: 800 24px/1.1 "Noto Serif Bengali", serif; color: var(--ink); }
+    .adm-brand small { display: block; color: var(--mute); font: 600 13px/1.3 "Hind Siliguri", sans-serif; }
+    .adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .adm-stat { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 6px; padding: 12px 14px; }
+    .adm-stat small { display: block; color: var(--mute); font-size: 12.5px; }
+    .adm-stat b { font: 700 22px/1.3 "Hind Siliguri", sans-serif; color: var(--ink); }
+    .adm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .adm-tabs button { border: 1.5px solid var(--rule); background: var(--card); color: var(--ink); padding: 8px 16px; border-radius: 999px; font: 600 14px/1.2 "Hind Siliguri", sans-serif; cursor: pointer; }
+    .adm-tabs button[aria-selected="true"] { background: var(--accent); color: var(--onacc); border-color: var(--accent); }
+    .adm-panel { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 20px; margin-bottom: 18px; }
+    .adm-panel h2 { margin: 0 0 12px; font: 700 20px/1.3 "Noto Serif Bengali", serif; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+    .adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .adm-list { display: flex; flex-direction: column; gap: 10px; }
+    .adm-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; flex-wrap: wrap; }
+    .adm-row-main { flex: 1; min-width: 220px; }
+    .adm-row-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .adm-btn { border: 1px solid var(--rule); background: var(--card); color: var(--ink); padding: 6px 11px; border-radius: 6px; font: 600 13px/1.2 "Hind Siliguri", sans-serif; cursor: pointer; }
+    .adm-btn:hover { border-color: var(--brass); }
+    .adm-btn.primary { background: var(--accent); color: var(--onacc); border-color: var(--accent); }
+    .adm-btn.danger { color: var(--live); border-color: color-mix(in srgb, var(--live) 40%, transparent); }
+    .adm-badge { display: inline-block; font: 600 11.5px/1.2 "Hind Siliguri", sans-serif; padding: 3px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--rule); }
+    .adm-badge.ok { color: #15803d; border-color: #86efac; background: #f0fdf4; }
+    .adm-badge.err { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
+    .adm-login-card { max-width: 440px; margin: 60px auto; background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--brass); border-radius: 8px; padding: 26px; box-shadow: 0 14px 36px rgba(10, 18, 38, 0.14); }
+    .adm-login-card h2 { margin: 0 0 8px; font: 800 24px/1.3 "Noto Serif Bengali", serif; }
+    .adm-diag { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .adm-diag-item { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .inline-check { display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px/1.3 "Hind Siliguri", sans-serif; cursor: pointer; }
+    .inline-check input { width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+  <header class="adm-head">
+    <div class="adm-head-in">
+      <div class="adm-brand">
+        <div>
+          <h1>প্রহর · ব্যাকএন্ড অ্যাডমিন ড্যাশবোর্ড</h1>
+          <small>সাইট কাস্টমাইজেশন, হেডলাইনার স্লাইডার ও লাইভ নিউজ পোর্টাল কন্ট্রোল</small>
+        </div>
+      </div>
+      <div class="adm-row-acts">
+        <a href="/" class="btn">← মূল ওয়েবসাইট দেখুন</a>
+        <button type="button" class="btn fill" id="btnGlobalSync" hidden>↻ এখনই পোর্টাল ও ওয়েব সার্চ সিঙ্ক করুন</button>
+        <button type="button" class="btn" id="btnLogout" hidden>লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="adm-wrap">
+    <!-- Login View -->
+    <section id="loginView" class="adm-login-card">
+      <h2>অ্যাডমিন প্রবেশ</h2>
+      <p class="meta">ব্যাকএন্ড কাস্টমাইজেশন পরিবর্তন করতে অ্যাডমিন কী (Admin Key) লিখুন। ডিফল্ট কী: <code>prohor-admin-2026</code> (অথবা সার্ভারের <code>ADMIN_KEY</code> এনভায়রনমেন্ট ভ্যারিয়েবল)।</p>
+      <form id="loginForm">
+        <label for="adminKeyInput">অ্যাডমিন কী</label>
+        <input id="adminKeyInput" type="password" placeholder="prohor-admin-2026" required>
+        <div class="form-foot" style="margin-top:14px">
+          <span class="meta" id="loginErr" style="color:var(--live)"></span>
+          <button type="submit" class="btn fill">প্রবেশ করুন</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashView" hidden>
+      <div class="adm-stats" id="admStats"></div>
+
+      <div class="adm-tabs" role="tablist" id="admTabs">
+        <button type="button" data-tab="settings" aria-selected="true">সাইট ও মাস্টহেড কাস্টমাইজেশন</button>
+        <button type="button" data-tab="headliners" aria-selected="false">হেডলাইনার স্লাইডার (#lead)</button>
+        <button type="button" data-tab="sources" aria-selected="false">সংবাদ পোর্টাল ও ওয়েব সার্চ</button>
+        <button type="button" data-tab="posts" aria-selected="false">পাঠকের লেখা ও মডারেশন</button>
+      </div>
+
+      <!-- Tab 1: Settings -->
+      <div id="tab-settings" class="adm-panel">
+        <h2>সাইট ও মাস্টহেড কাস্টমাইজেশন</h2>
+        <form id="settingsForm">
+          <div class="adm-grid">
+            <div>
+              <label for="cfgSiteName">সাইটের মূল নাম (মাস্টহেড)</label>
+              <input id="cfgSiteName" required maxlength="40">
+            </div>
+            <div>
+              <label for="cfgTaglineWord">ট্যাগলাইন শব্দ</label>
+              <input id="cfgTaglineWord" required maxlength="40">
+            </div>
+            <div>
+              <label for="cfgTaglineMotto">উপ-ট্যাগলাইন (মটো)</label>
+              <input id="cfgTaglineMotto" required maxlength="90">
+            </div>
+            <div>
+              <label for="cfgLiveBadge">লাইভ ব্যাজ লেখা</label>
+              <input id="cfgLiveBadge" required maxlength="50">
+            </div>
+            <div>
+              <label for="cfgPalette">ডিফল্ট থিম (নতুন দর্শকের জন্য)</label>
+              <select id="cfgPalette">
+                <option value="indigo">নেভি ও সোনালি (Default)</option>
+                <option value="green">বোতল সবুজ</option>
+                <option value="wine">গাঢ় লাল</option>
+                <option value="slate">ইস্পাত ও তামা</option>
+                <option value="night">মধ্যরাত (ডার্ক)</option>
+                <option value="sand">বালুঘড়ি</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgInterval">স্বয়ংক্রিয় ব্যাকএন্ড সিঙ্ক ব্যবধান (মিনিট)</label>
+              <input id="cfgInterval" type="number" min="5" max="720" value="60">
+            </div>
+          </div>
+          <label for="cfgFooter">ফুটার বিবরণ</label>
+          <input id="cfgFooter" maxlength="220">
+          <div style="margin-top:12px">
+            <label class="inline-check">
+              <input type="checkbox" id="cfgHourlyAuto" checked>
+              <span>ঘণ্টাওয়ারি স্বয়ংক্রিয় আপডেট চালু রাখুন</span>
+            </label>
+          </div>
+          <div class="form-foot">
+            <span class="meta">সংরক্ষণের পর মূল ওয়েবসাইটে রিলোড করলেই নতুন সাজ দেখা যাবে।</span>
+            <button type="submit" class="btn fill">সেটিংস সংরক্ষণ করুন</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Headliners -->
+      <div id="tab-headliners" class="adm-panel" hidden>
+        <h2>অর্ডার্ড হেডলাইনার স্লাইডার (#lead) ম্যানেজার</h2>
+        <form id="addHlForm" style="background:var(--paper);padding:14px;border-radius:6px;border:1px solid var(--rule);margin-bottom:16px">
+          <div class="adm-grid">
+            <div>
+              <label for="hlTitle">নতুন হেডলাইনার শিরোনাম *</label>
+              <input id="hlTitle" maxlength="160" placeholder="শিরোনাম লিখুন...">
+            </div>
+            <div>
+              <label for="hlCat">বিভাগ</label>
+              <select id="hlCat">
+                <option value="kol">কলকাতা</option>
+                <option value="rajya">রাজ্য</option>
+                <option value="desh">দেশ</option>
+                <option value="bishwa">বিশ্ব</option>
+                <option value="khela">খেলা</option>
+                <option value="binodon">বিনোদন</option>
+                <option value="byabsha">ব্যবসা</option>
+                <option value="projukti">প্রযুক্তি</option>
+                <option value="sahitya">সাহিত্য ও সংস্কৃতি</option>
+              </select>
+            </div>
+            <div>
+              <label for="hlTag">ট্যাগ</label>
+              <input id="hlTag" maxlength="36" value="বিশেষ প্রতিবেদন">
+            </div>
+            <div>
+              <label for="hlBy">প্রতিবেদক / ডেস্ক</label>
+              <input id="hlBy" maxlength="50" value="প্রহর নিউজ ডেস্ক">
+            </div>
+          </div>
+          <label for="hlDek">সংক্ষিপ্ত উপ-শিরোনাম (ডেক)</label>
+          <input id="hlDek" maxlength="240" placeholder="দুই লাইনের মূল কথা...">
+          <label for="hlBody">বিস্তারিত প্রতিবেদন</label>
+          <textarea id="hlBody" rows="3" placeholder="সম্পূর্ণ প্রতিবেদন লিখুন..."></textarea>
+          <div class="form-foot">
+            <span class="meta">স্লাইডগুলোর ক্রম পরিবর্তন করতে নিচের ↑ / ↓ বাটন ব্যবহার করুন।</span>
+            <button type="submit" class="btn fill">+ হেডলাইনার যোগ ও সংরক্ষণ</button>
+          </div>
+        </form>
+        <div class="adm-list" id="hlList"></div>
+      </div>
+
+      <!-- Tab 3: News Portals & Web Search -->
+      <div id="tab-sources" class="adm-panel" hidden>
+        <h2>সংবাদ পোর্টাল (RSS) ও ওয়েব সার্চ কোয়েরি</h2>
+        <div class="adm-grid" style="margin-bottom:18px">
+          <form id="addQueryForm" style="background:var(--paper);padding:14px;border-radius:6px;border:1px solid var(--rule)">
+            <strong style="display:block;margin-bottom:6px">+ নতুন লাইভ ওয়েব সার্চ কীওয়ার্ড যোগ করুন</strong>
+            <label for="sqText">সার্চ কীওয়ার্ড (Google News + Bing Search)</label>
+            <input id="sqText" placeholder="যেমন: কলকাতা বইমেলা OR মেট্রো">
+            <div class="form-row">
+              <div>
+                <label for="sqCat">বিভাগ</label>
+                <select id="sqCat">
+                  <option value="kol">কলকাতা</option>
+                  <option value="rajya">রাজ্য</option>
+                  <option value="desh">দেশ</option>
+                  <option value="bishwa">বিশ্ব</option>
+                  <option value="khela">খেলা</option>
+                  <option value="binodon">বিনোদন</option>
+                  <option value="byabsha">ব্যবসা</option>
+                  <option value="projukti">প্রযুক্তি</option>
+                </select>
+              </div>
+              <div>
+                <label for="sqLimit">সর্বোচ্চ খবর</label>
+                <input id="sqLimit" type="number" min="1" max="12" value="5">
+              </div>
+            </div>
+            <div class="form-foot"><button type="submit" class="adm-btn primary">ওয়েব সার্চ যোগ করুন</button></div>
+          </form>
+
+          <form id="addPortalForm" style="background:var(--paper);padding:14px;border-radius:6px;border:1px solid var(--rule)">
+            <strong style="display:block;margin-bottom:6px">+ কাস্টম নিউজ পোর্টাল RSS যোগ করুন</strong>
+            <label for="srcName">পোর্টালের নাম</label>
+            <input id="srcName" placeholder="যেমন: আজকাল / আনন্দবাজার">
+            <label for="srcUrl">RSS ফিড URL (https://...)</label>
+            <input id="srcUrl" placeholder="https://example.com/feed/">
+            <div class="form-row">
+              <div>
+                <label for="srcCat">বিভাগ</label>
+                <select id="srcCat">
+                  <option value="kol">কলকাতা</option>
+                  <option value="rajya">রাজ্য</option>
+                  <option value="desh">দেশ</option>
+                  <option value="bishwa">বিশ্ব</option>
+                  <option value="khela">খেলা</option>
+                  <option value="binodon">বিনোদন</option>
+                  <option value="byabsha">ব্যবসা</option>
+                  <option value="projukti">প্রযুক্তি</option>
+                </select>
+              </div>
+              <div>
+                <label for="srcLimit">সীমা</label>
+                <input id="srcLimit" type="number" min="1" max="20" value="8">
+              </div>
+            </div>
+            <div class="form-foot"><button type="submit" class="adm-btn primary">পোর্টাল যোগ করুন</button></div>
+          </form>
+        </div>
+
+        <h3 style="margin:12px 0 8px">সক্রিয় ওয়েব সার্চ কোয়েরি</h3>
+        <div class="adm-list" id="sqList" style="margin-bottom:16px"></div>
+
+        <h3 style="margin:12px 0 8px">নিউজ পোর্টাল তালিকা (Google · Bing · Sangbad Pratidin · News18 · TV9 · Zee · BBC)</h3>
+        <div class="adm-list" id="srcList" style="margin-bottom:16px"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">সর্বশেষ পোর্টাল ও সার্চ ডায়াগনস্টিকস</h3>
+          <button type="button" class="btn fill" id="btnSaveSources">পোর্টাল ও সার্চ সংরক্ষণ + এখনই সিঙ্ক করুন</button>
+        </div>
+        <div class="adm-diag" id="diagList"></div>
+      </div>
+
+      <!-- Tab 4: Reader Posts -->
+      <div id="tab-posts" class="adm-panel" hidden>
+        <h2>পাঠকের প্রকাশিত লেখা ও মডারেশন</h2>
+        <div class="adm-list" id="postsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast ui" role="status" aria-live="polite" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>
